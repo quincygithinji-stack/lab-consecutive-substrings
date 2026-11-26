@@ -1,2 +1,51 @@
-Please add your pseudocode to this file
-And a written explanation of your solution
+CONSECUTIVE SUBSTRINGS ALGORITHM
+
+1. Problem Definition
+
+The goal is to generate all possible consecutive substrings of a given string. Each substring must contain at least one character, and the substrings must maintain their original character order.
+
+For example:
+Input: "abc"
+Output: ["a", "ab", "abc", "b", "bc", "c"]
+
+An empty string should return an empty array.
+
+2. Algorithm Type
+
+The solution uses a Brute Force Nested Loop Algorithm.
+
+The outer loop selects the starting index, while the inner loop selects the ending index. JavaScript's slice() method extracts each consecutive substring, which is then stored in an array.
+
+3. Pseudocode
+
+START
+Create an empty array called substrings.
+
+FOR each starting index from 0 to string length - 1:
+    FOR each ending index from starting index + 1 to string length:
+        Extract substring using slice().
+        Add substring to the array.
+    END FOR
+END FOR
+
+RETURN substrings.
+END
+
+4. Time Complexity
+
+O(n^3)
+
+There are O(n²) possible substrings. Each substring may require O(n) time to create using slice().
+
+Therefore:
+O(n² × n) = O(n³)
+
+5. Space Complexity
+
+O(n³)
+
+The output array stores O(n²) substrings, and each substring can contain up to O(n) characters.
+
+6. Conclusion
+
+The nested-loop algorithm correctly generates all consecutive substrings in their original order. It handles empty strings, single-character strings, and longer strings.
